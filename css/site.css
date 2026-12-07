@@ -50,22 +50,19 @@ svg { display: block; }
 .skip:focus { transform: none; }
 .ev-year, .row-year, .chapter-range, .loader-year, .tip-year { font-variant-numeric: tabular-nums; }
 
-/* ---------- Ielāde ----------
-   Tumši zaļš ekrāns, krēmkrāsas teksts; plāns aplis ar punktu rāda ielādi, gads skaitās uz priekšu. */
+/* ---------- Ielāde ---------- */
 .loader {
   position: fixed; inset: 0; z-index: var(--z-loader);
-  background: radial-gradient(120% 90% at 50% 42%, #1F4A34 0%, #133222 55%, #0D2418 100%); color: var(--cream);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.6rem, 4vh, 2.6rem); padding: var(--pad);
+  background: linear-gradient(180deg, #F0F5EC, #E2ECDF);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: var(--pad);
 }
-.loader-k { color: var(--brass-lt); }
-.loader-ring { position: relative; width: min(56vw, 250px); aspect-ratio: 1; display: grid; place-items: center; }
-.loader-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lr-track { fill: none; stroke: rgba(244, 241, 230, .14); stroke-width: .7; }
-.lr-arc { fill: none; stroke: var(--cream); stroke-width: .9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 60px 60px; }
-.lr-dot { fill: var(--cream); }
-.loader-year { font-weight: 300; font-size: clamp(2.6rem, 9vw, 3.8rem); line-height: 1; letter-spacing: -.045em; display: flex; align-items: baseline; gap: .22em; }
-.loader-era { font-size: .3em; letter-spacing: .1em; color: rgba(244, 241, 230, .6); font-weight: 500; text-transform: uppercase; }
-.loader-sub { color: rgba(244, 241, 230, .5); }
+.loader-year {
+  font-weight: 300; font-size: clamp(4.5rem, 15vw, 14rem); line-height: .9; letter-spacing: -.05em;
+  display: flex; align-items: baseline; gap: .2em;
+}
+.loader-era { font-size: .2em; letter-spacing: 0; color: var(--ink-2); font-weight: 400; }
+.loader-bar { height: 2px; background: rgba(23, 32, 27, .1); margin-top: clamp(1.5rem, 4vh, 3rem); }
+.loader-bar span { display: block; height: 100%; background: var(--forest); transform-origin: left; transform: scaleX(0); }
 
 /* ---------- 3D aina ---------- */
 /* Kanva saņem klikšķus visur, kur virs tās nav teksta – tā uz stariem var klikšķināt arī ritinot. */

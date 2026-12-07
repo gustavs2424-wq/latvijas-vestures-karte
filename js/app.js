@@ -12,7 +12,7 @@ const STRINGS = {
     exploreTitle: 'Izpēti pats.',
     exploreText: () => 'Pagriez, pietuvini un atver jebkuru notikumu.',
     exploreBtn: 'Atvērt karti', closeMap: 'Atpakaļ uz stāstu', clearMinis: 'Notīrīt pēdas',
-    loaderSub: '100 notikumi · 11 000 gadu', heroK: '100 notikumi · 9000 p.m.ē. – 2026',
+    heroK: '100 notikumi · 9000 p.m.ē. – 2026',
     tourBtn: 'Kā lietot karti', tourSkip: 'Izlaist', prevEra: 'Iepriekšējais laikmets', nextEra: 'Nākamais laikmets',
     eraWord: 'Laikmets', allRange: '9000 p.m.ē. – mūsdienas', pickEra: 'Izvēlies laikmetu, lai redzētu tā notikumus.',
     evCount: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'notikums' : 'notikumi'}`,
@@ -42,7 +42,7 @@ const STRINGS = {
     exploreTitle: 'Explore it yourself.',
     exploreText: () => 'Rotate, zoom and open any event.',
     exploreBtn: 'Open the map', closeMap: 'Back to the story', clearMinis: 'Clear traces',
-    loaderSub: '100 events · 11,000 years', heroK: '100 events · 9000 BC – 2026',
+    heroK: '100 events · 9000 BC – 2026',
     tourBtn: 'How to use the map', tourSkip: 'Skip', prevEra: 'Previous era', nextEra: 'Next era',
     eraWord: 'Era', allRange: '9000 BC – today', pickEra: 'Choose an era to see its events.',
     evCount: n => `${n} ${n === 1 ? 'event' : 'events'}`,
@@ -452,20 +452,18 @@ const App = (() => {
 
   /* ---------- Ielāde ---------- */
   function runLoader() {
-    const num = $('.loader-num'), era = $('.loader-era'), arc = $('.lr-arc'), dot = $('.lr-dot');
-    const o = { y: -9000, p: 0 };
-    // gads skaitās no 9000 p.m.ē. līdz šodienai; plānais aplis ar punktu rāda, cik daudz jau ielādēts
+    const num = $('.loader-num'), era = $('.loader-era'), bar = $('.loader-bar span');
+    const o = { y: -9000 };
     const draw = () => {
-      const y = Math.round(o.y), a = o.p * Math.PI * 2;
+      const y = Math.round(o.y);
       num.textContent = y < 0 ? Math.abs(y) : Math.max(1, y);
       era.textContent = y < 0 ? t('bc') : '';
-      arc.style.strokeDashoffset = 1 - o.p;
-      dot.setAttribute('cx', (60 + Math.sin(a) * 54).toFixed(2)); dot.setAttribute('cy', (60 - Math.cos(a) * 54).toFixed(2));
     };
     return new Promise(res => {
-      if (reduced) { o.y = 2026; o.p = 1; draw(); setTimeout(res, 200); return; }
+      if (reduced) { o.y = 2026; draw(); setTimeout(res, 200); return; }
       gsap.timeline({ onComplete: res })
-        .to(o, { y: 2026, p: 1, duration: 2.6, ease: 'expo.inOut', onUpdate: draw }, 0);
+        .to(o, { y: 2026, duration: 2.6, ease: 'expo.inOut', onUpdate: draw }, 0)
+        .to(bar, { scaleX: 1, duration: 2.6, ease: 'expo.inOut' }, 0);
     });
   }
   function reveal() {
