@@ -88,7 +88,7 @@ EVENTS.push(
     en: { date: '1214', place: 'Turaida, on the Gauja', title: 'Turaida Castle',
       summary: 'A stone castle replaces a Livonian wooden fort.',
       text: ['In 1214 Bishop Albert of Riga ordered Turaida Castle to be built on the Gauja. A Livonian wooden fort had stood here before.',
-             'In the Livonian language, Turaida means "God’s garden". The castle’s red brick tower is one of the symbols of the Gauja valley.'],
+             'In the Livonian language, Turaida means “God’s garden”. The castle’s red brick tower is one of the symbols of the Gauja valley.'],
       people: 'Bishop Albert, Livonians' }
   },
   {
@@ -163,9 +163,9 @@ EVENTS.push(
       text: ['Reinis un Matīss Kaudzītes bija skolotāji Vecpiebalgā. 1879. gadā iznāca viņu romāns „Mērnieku laiki”.',
              'Romāns ar humoru stāsta par Piebalgas ļaudīm laikā, kad mērīja un dalīja zemi. To uzskata par pirmo latviešu romānu.'],
       people: 'Reinis un Matīss Kaudzītes' },
-    en: { date: '1879', place: 'Vecpiebalga', title: '"The Times of the Land Surveyors"',
+    en: { date: '1879', place: 'Vecpiebalga', title: '“The Times of the Land Surveyors”',
       summary: 'The Kaudzīte brothers publish the first Latvian novel.',
-      text: ['Reinis and Matīss Kaudzīte were teachers in Vecpiebalga. Their novel "Mērnieku laiki" ("The Times of the Land Surveyors") came out in 1879.',
+      text: ['Reinis and Matīss Kaudzīte were teachers in Vecpiebalga. Their novel “Mērnieku laiki” (“The Times of the Land Surveyors”) came out in 1879.',
              'With humour, it tells of the people of Piebalga at the time when land was measured and divided. It is considered the first Latvian novel.'],
       people: 'Reinis and Matīss Kaudzīte' }
   },
@@ -176,9 +176,9 @@ EVENTS.push(
       text: ['1888. gadā iznāca Andreja Pumpura eposs „Lāčplēsis”. Tā varonis ir Lielvārdes valdnieka audžudēls, kurš cīnās pret iebrucējiem.',
              'Lāčplēsis kļuva par latviešu brīvības simbolu. Viņa vārdā nosaukts Lāčplēša Kara ordenis un Lāčplēša diena.'],
       people: 'Andrejs Pumpurs' },
-    en: { date: '1888', place: 'Lielvārde', title: 'The epic "Lāčplēsis"',
+    en: { date: '1888', place: 'Lielvārde', title: 'The epic “Lāčplēsis”',
       summary: 'Andrejs Pumpurs publishes the Latvian heroic epic.',
-      text: ['Andrejs Pumpurs’s epic "Lāčplēsis" (The Bear-Slayer) was published in 1888. Its hero is the foster son of the ruler of Lielvārde, who fights against invaders.',
+      text: ['Andrejs Pumpurs’s epic “Lāčplēsis” (The Bear-Slayer) was published in 1888. Its hero is the foster son of the ruler of Lielvārde, who fights against invaders.',
              'Lāčplēsis became a symbol of Latvian freedom. The Order of Lāčplēsis and Lāčplēsis Day are named after him.'],
       people: 'Andrejs Pumpurs' }
   },
@@ -192,7 +192,7 @@ EVENTS.push(
     en: { date: '1903', place: 'Gulbene – Alūksne', title: 'The Bānītis railway',
       summary: 'A narrow-gauge railway opens and still runs today.',
       text: ['In 1903 a narrow-gauge railway line opened, connecting Gulbene and Alūksne.',
-             'People call the little train "bānītis". It is the only narrow-gauge railway in the Baltics that still runs regular passenger trains.'],
+             'People call the little train “bānītis”. It is the only narrow-gauge railway in the Baltics that still runs regular passenger trains.'],
       people: 'People of the Vidzeme villages' }
   },
   {
@@ -241,10 +241,10 @@ EVENTS.push(
       text: ['1919. gada 16. aprīlī vācu karavīri Liepājā veica apvērsumu pret Kārļa Ulmaņa Pagaidu valdību.',
              'Valdība patvērās uz tvaikoņa „Saratov” ostā, ko sargāja britu karakuģi. No turienes tā vairāk nekā divus mēnešus turpināja vadīt valsti.'],
       people: 'Kārlis Ulmanis, Pagaidu valdība' },
-    en: { date: '16 April 1919', place: 'Liepāja, steamship "Saratov"', title: 'The government aboard the "Saratov"',
+    en: { date: '16 April 1919', place: 'Liepāja, steamship “Saratov”', title: 'The government aboard the “Saratov”',
       summary: 'After a coup, Latvia’s government takes refuge on a ship in Liepāja harbour.',
       text: ['On 16 April 1919 German soldiers in Liepāja carried out a coup against Kārlis Ulmanis’s Provisional Government.',
-             'The government took refuge on the steamship "Saratov" in the harbour, guarded by British warships. From there it went on running the country for more than two months.'],
+             'The government took refuge on the steamship “Saratov” in the harbour, guarded by British warships. From there it went on running the country for more than two months.'],
       people: 'Kārlis Ulmanis, Provisional Government' }
   },
   {

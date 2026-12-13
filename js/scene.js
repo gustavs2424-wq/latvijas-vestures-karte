@@ -3,7 +3,7 @@
    Sākumā zeme saplūst no tūkstošiem daļiņu. Notikumi ir karmīnsarkani stari, uz kuriem var uzklikšķināt. */
 const Scene = (() => {
   const COL = {
-    fog: 0xE2ECDF, carmine: 0xD42340, ash: 0x8A918B, white: 0xFFFFFF,
+    fog: 0xE3ECDF, carmine: 0xD42340, ash: 0x8A918B, white: 0xFFFFFF,
     side: 0x4A3F33, cap: 0x5E7E3C, river: 0x2E8BC4
   };
   const LAND = {   // krāsas pēc zemes veida
@@ -1704,7 +1704,62 @@ const Scene = (() => {
   /* ---------- Kadru cikls ---------- */
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), cR = lin(COL.carmine), cA = lin(COL.ash), cW = lin(COL.white);
   let shown = null;
-  function frame() {
+  /* ---------- Kadru ātruma sargs ----------
+     Kustībai jāpaliek virs 24 kadriem sekundē. Ja vairākas sekundes pēc kārtas ir lēnāk par 30 k/s (rezerve līdz 24),
+     kvalitāti samazina pa vienam solim: pikseļu blīvums → ēnu izšķirtspēja → ēnas → stikla lēcas.
+     Ja ilgi ir ļoti ātri, mēģina vienu soli atpakaļ; līmeni, kas divreiz bijis par lēnu, vairs neizmēģina. */
+  const perf = { lvl: 0, levels: null, t0: 0, n: 0, last: 0, slow: 0, fast: 0, skip: 4, strikes: [], lens: false };
+  function perfLevels() {
+    const d = renderer.getPixelRatio(), sh = renderer.shadowMap.enabled ? 2048 : 0;
+    const all = [
+      { dpr: d, shadow: sh }, { dpr: Math.min(d, 1.5), shadow: sh }, { dpr: Math.min(d, 1.25), shadow: sh && 1024 },
+      { dpr: Math.min(d, 1), shadow: sh && 1024 }, { dpr: Math.min(d, 1), shadow: 0 },
+      { dpr: Math.min(d, 0.85), shadow: 0, lite: true }, { dpr: Math.min(d, 0.7), shadow: 0, lite: true }
+    ];
+    // tikai soļi, kas tiešām kaut ko maina
+    return all.filter((l, i) => !i || l.dpr !== all[i - 1].dpr || l.shadow !== all[i - 1].shadow || l.lite !== all[i - 1].lite);
+  }
+  function setPerfLevel(i) {
+    const L = perf.levels[i]; perf.lvl = i;
+    if (renderer.getPixelRatio() !== L.dpr) { renderer.setPixelRatio(L.dpr); resize(); }
+    if (renderer.shadowMap.enabled && key) {
+      if (L.shadow && key.shadow.mapSize.x !== L.shadow) {
+        key.shadow.mapSize.set(L.shadow, L.shadow);
+        if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
+      }
+      if (!!L.shadow !== key.castShadow) {   // ēnu skaits mainās → materiāliem jāpārkompilē šeideri (vienreiz)
+        key.castShadow = !!L.shadow;
+        scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
+      }
+    }
+    const root = document.documentElement;   // lēcas (glass.js) ir dārgas – vieglākajos līmeņos stikls bez tām
+    if (L.lite && root.classList.contains('lens')) { perf.lens = true; root.classList.remove('lens'); }
+    else if (!L.lite && perf.lens) root.classList.add('lens');
+  }
+  function govern(now) {
+    if (!perf.levels || !now) return;
+    const dt = now - perf.last; perf.last = now;
+    if (dt > 1000 || document.hidden) { perf.t0 = now; perf.n = 0; return; }   // fona cilne vai pauze – neskaita
+    perf.n++;
+    if (now - perf.t0 < 1000) return;
+    const fps = perf.n * 1000 / (now - perf.t0); perf.t0 = now; perf.n = 0;
+    if (perf.skip > 0) { perf.skip--; return; }   // sākumā un pēc katras maiņas nogaida, kamēr kadri nomierinās
+    if (fps < 30) {
+      perf.fast = 0;
+      if (++perf.slow >= 3 && perf.lvl < perf.levels.length - 1) {
+        perf.strikes[perf.lvl] = (perf.strikes[perf.lvl] || 0) + 1;
+        setPerfLevel(perf.lvl + 1); perf.slow = 0; perf.skip = 2;
+      }
+    } else {
+      perf.slow = 0;
+      if (fps > 57 && perf.lvl > 0 && (perf.strikes[perf.lvl - 1] || 0) < 2) {
+        if (++perf.fast >= 15) { setPerfLevel(perf.lvl - 1); perf.fast = 0; perf.skip = 2; }
+      } else perf.fast = 0;
+    }
+  }
+
+  function frame(now) {
+    govern(now);
     const t = clock.getElapsedTime();
     if (landPoints.visible) landPoints.material.uniforms.uTime.value = t;
 
@@ -1771,7 +1826,7 @@ const Scene = (() => {
       tip.el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * w}px, ${(-tmp.y * 0.5 + 0.5) * h}px)`;
       if (shown !== hovered) {
         shown = hovered;
-        tip.el.innerHTML = `<span class="tip-year">${yearLabel(p.e, LANG)}</span><span class="tip-title">${tx(p.e).title}</span><span class="tip-place">${tx(p.e).place}</span>`;
+        tip.el.innerHTML = `<span class="tip-year">${yearLabel(p.e, LANG)}</span><span class="tip-title">${hang(tx(p.e).title)}</span><span class="tip-place">${esc(tx(p.e).place)}</span>`;
       }
       tip.el.classList.add('is-on');
     } else if (shown) { tip.el.classList.remove('is-on'); shown = null; }
@@ -2002,6 +2057,7 @@ const Scene = (() => {
       outline.material.opacity = 0; shadow.material.opacity = 0; sea.material.opacity = 0;
     } else terrain.material.transparent = false;
     resize();
+    perf.levels = perfLevels();
     requestAnimationFrame(frame);
   }
 
