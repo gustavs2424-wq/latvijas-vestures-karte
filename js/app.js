@@ -69,6 +69,9 @@ function t(key, ...args) {
   return typeof v === 'function' ? v(...args) : v;
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// pēdiņas virsraksta sākumā "karājas" ārpus teksta malas, lai burti sākas vienā līnijā ar pārējo tekstu (.hang site.css)
+const OPEN_QUOTE = /^[„“"«‘‚]/;
+const hang = s => { s = String(s); return OPEN_QUOTE.test(s) ? `<span class="hang">${esc(s[0])}</span>${esc(s.slice(1))}` : esc(s); };
 
 const App = (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -122,7 +125,7 @@ const App = (() => {
         <h2 class="chapter-title" id="era-${i}-title">${esc(tx(era))} <span class="sr">(${esc(tx(era.range))})</span></h2>
         <p class="chapter-intro">${esc(tx(era.intro))}</p>
         <ol class="chapter-list">${list.map(e => `
-          <li><button type="button" class="ev" data-id="${e.id}"><span class="ev-year">${yearLabel(e, LANG)}</span><span class="ev-title">${esc(tx(e).title)}</span></button></li>`).join('')}
+          <li><button type="button" class="ev" data-id="${e.id}"><span class="ev-year">${yearLabel(e, LANG)}</span><span class="ev-title">${hang(tx(e).title)}</span></button></li>`).join('')}
         </ol>`;
     });
   }
@@ -133,7 +136,7 @@ const App = (() => {
         <ul>${eraEvents(i).map(e => `
           <li><button type="button" class="row" data-id="${e.id}">
             <span class="row-year">${yearLabel(e, LANG)}</span>
-            <span class="row-title">${esc(tx(e).title)}</span>
+            <span class="row-title">${hang(tx(e).title)}</span>
             <span class="row-place">${esc(tx(e).place)}</span>
           </button></li>`).join('')}</ul>
       </div>`).join('');
@@ -169,7 +172,7 @@ const App = (() => {
     const list = eraEvents(i);
     $('.nav-ev-k').textContent = `${tx(ERAS[i])} · ${t('evCount', list.length)}`;
     $('.nav-evs').innerHTML = list.map(e => `
-      <li><button type="button" class="nav-ev" data-id="${e.id}"><span class="nv-y">${yearLabel(e, LANG)}</span><span class="nv-t">${esc(tx(e).title)}</span></button></li>`).join('');
+      <li><button type="button" class="nav-ev" data-id="${e.id}"><span class="nv-y">${yearLabel(e, LANG)}</span><span class="nv-t">${hang(tx(e).title)}</span></button></li>`).join('');
   }
   const menuOpen = () => !$('#navMenu').hidden;
   function toggleMenu(on = !menuOpen()) {
@@ -282,7 +285,7 @@ const App = (() => {
   function renderStory(id, prev) {
     const e = getEvent(id), d = tx(e), i = sorted.indexOf(e);
     const before = sorted[i - 1], after = sorted[i + 1];
-    const words = d.title.split(' ').map(w => `<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+    const words = d.title.split(' ').map((w, j) => `<span class="w${!j && OPEN_QUOTE.test(w) ? ' w--hang' : ''}"><span>${esc(w)}</span></span>`).join(' ');
     const date = d.date && d.date.trim() !== yearLabel(e, LANG).trim() ? `<span>${esc(d.date)}</span>` : '';
     $('.story-body').innerHTML = `
       <p class="s-year" aria-hidden="true">${odoHTML(e)}</p>
@@ -299,8 +302,8 @@ const App = (() => {
         <div><dt>${t('category')}</dt><dd>${esc(tx(CATEGORIES[e.cat]))}</dd></div>
       </dl>
       <div class="s-nav">
-        ${before ? `<button type="button" class="s-btn s-btn--prev" data-id="${before.id}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg><span>${t('prev')}<b>${esc(tx(before).title)}</b></span></button>` : '<span></span>'}
-        ${after ? `<button type="button" class="s-btn s-btn--next" data-id="${after.id}"><span>${t('next')}<b>${esc(tx(after).title)}</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>` : '<span></span>'}
+        ${before ? `<button type="button" class="s-btn s-btn--prev" data-id="${before.id}" title="${esc(tx(before).title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg><span>${t('prev')}<b>${esc(tx(before).title)}</b></span></button>` : '<span></span>'}
+        ${after ? `<button type="button" class="s-btn s-btn--next" data-id="${after.id}" title="${esc(tx(after).title)}"><span>${t('next')}<b>${esc(tx(after).title)}</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>` : '<span></span>'}
       </div>`;
     $('.story-count').textContent = `${pad2(i + 1)} / ${sorted.length}`;
     $('.story-era').textContent = tx(ERAS[e.era]);
@@ -350,13 +353,18 @@ const App = (() => {
     dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
     $('.story-link').style.visibility = p.vis && p.y < (narrow ? pr.top - 10 : innerHeight) ? '' : 'hidden';
   }
+  // līnija un punkts pārklājas – tos rāda un slēpj kā vienu grupu (visu svg), nevis katru atsevišķi
   function showLink() {
+    gsap.killTweensOf('.story-link');
+    gsap.set('.story-link', { opacity: 1 });
     gsap.to('.story-link path', { strokeDashoffset: 0, duration: reduced ? 0 : 1.1, ease: 'power3.inOut', overwrite: 'auto' });
     gsap.to('.story-link circle', { opacity: 1, duration: reduced ? 0 : 0.4, overwrite: 'auto' });
   }
   function hideLink() {
-    gsap.to('.story-link path', { strokeDashoffset: 1, duration: reduced ? 0 : 0.35, ease: 'power2.in', overwrite: 'auto' });
-    gsap.to('.story-link circle', { opacity: 0, duration: reduced ? 0 : 0.25, overwrite: 'auto' });
+    gsap.to('.story-link', { opacity: 0, duration: reduced ? 0 : 0.3, ease: 'power2.in', onComplete: () => {
+      gsap.set('.story-link path', { strokeDashoffset: 1, overwrite: true });
+      gsap.set('.story-link circle', { opacity: 0, overwrite: true });
+    } });
   }
 
   function setInert(el, on) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
