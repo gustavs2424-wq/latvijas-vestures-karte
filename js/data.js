@@ -199,7 +199,7 @@ const EVENTS = [
       title: 'Sweden captures Riga',
       summary: 'King Gustavus Adolphus of Sweden takes Riga.',
       text: ['During the Polish-Swedish War, King Gustavus II Adolphus of Sweden besieged and captured Riga.',
-             'This began the so-called "Swedish times" in Vidzeme. The Swedes founded schools and later supported translating the Bible into Latvian.'],
+             'This began the so-called “Swedish times” in Vidzeme. The Swedes founded schools and later supported translating the Bible into Latvian.'],
       people: 'Gustavus II Adolphus'
     }
   },
@@ -348,10 +348,10 @@ const EVENTS = [
     },
     en: {
       date: '1894', place: 'Riga (Cabinet of Folksongs, National Library)',
-      title: '"Latvju dainas" published',
+      title: '“Latvju dainas” published',
       summary: 'Krišjānis Barons begins publishing the collection of Latvian folk songs.',
       text: ['For decades Krišjānis Barons sorted Latvian folk songs collected by people from all over Latvia. He kept them in a special cabinet, the Cabinet of Folksongs.',
-             'The first volume of "Latvju dainas" appeared in 1894. Today the cabinet is kept in the National Library of Latvia and is on UNESCO’s Memory of the World register.'],
+             'The first volume of “Latvju dainas” appeared in 1894. Today the cabinet is kept in the National Library of Latvia and is on UNESCO’s Memory of the World register.'],
       people: 'Krišjānis Barons'
     }
   },
@@ -616,7 +616,7 @@ const EVENTS = [
       date: '4 May 1990', place: 'Riga, Supreme Council building',
       title: 'Declaration on the Restoration of Independence',
       summary: 'The Supreme Council adopts the declaration restoring Latvia’s independence.',
-      text: ['On 4 May 1990 the Supreme Council of the Latvian SSR adopted the declaration "On the Restoration of Independence of the Republic of Latvia".',
+      text: ['On 4 May 1990 the Supreme Council of the Latvian SSR adopted the declaration “On the Restoration of Independence of the Republic of Latvia”.',
              'Thousands of people gathered outside the building waiting for the result of the vote. 4 May is a national holiday in Latvia.'],
       people: 'Anatolijs Gorbunovs, Dainis Īvāns'
     }
@@ -654,7 +654,7 @@ const EVENTS = [
       date: '21 August 1991', place: 'Riga',
       title: 'Independence regained',
       summary: 'Latvia fully restores its independence.',
-      text: ['After the failed coup attempt in Moscow, on 21 August 1991 the Supreme Council adopted the constitutional law "On the Statehood of the Republic of Latvia".',
+      text: ['After the failed coup attempt in Moscow, on 21 August 1991 the Supreme Council adopted the constitutional law “On the Statehood of the Republic of Latvia”.',
              'Latvia regained full independence and was soon recognised by many countries. In September Latvia became a member of the United Nations.'],
       people: 'Supreme Council'
     }
