@@ -116,9 +116,10 @@ const App = (() => {
 
   /* ---------- Notikums ---------- */
   function open(id, push = true) {
-    const e = getEvent(id); if (!e || id === openId) return; if (!openId) { if (!map) back = document.activeElement; toggleMenu(false); } if (tour >= 0) endTour(); openId = id; if (gl) { World.setOnStage(true); World.setFocus(null); World.setHover(null); World.open(id); } sync(); renderStory(e); seen.add(id); tick(id); $('.panel').focus({ preventScroll: true }); if (push) history.replaceState(null, '', '#e-' + id);
+    const e = getEvent(id); if (!e || id === openId) return; if (!openId) { if (!map) back = document.activeElement; toggleMenu(false); } if (tour >= 0) endTour(); openId = id; if (gl) { World.setOnStage(true); World.setFocus(null); World.setHover(null); World.open(id); } sync(); renderStory(e); seen.add(id); tick(id); $('.panel').focus({ preventScroll: true }); if (push) hash('#e-' + id);
   }
-  function close() { if (!openId) return; const id = openId; openId = null; sync(); B.remove('is-night'); history.replaceState(null, '', location.pathname + location.search); if (gl) World.close(map); if (map) { $('#dockCur').focus({ preventScroll: true }); if (era !== null) World.setEra(era); } else { view = ''; at = null; onScroll(); const b = back && back.isConnected ? back : $(`.ev[data-id="${id}"]`); if (b && b.focus) b.focus({ preventScroll: true }); } }
+  function close() { if (!openId) return; const id = openId; openId = null; sync(); B.remove('is-night'); hash(location.pathname + location.search); if (gl) World.close(map); if (map) { $('#dockCur').focus({ preventScroll: true }); if (era !== null) World.setEra(era); } else { view = ''; at = null; onScroll(); const b = back && back.isConnected ? back : $(`.ev[data-id="${id}"]`); if (b && b.focus) b.focus({ preventScroll: true }); } }
+  const hash = h => { try { history.replaceState(null, '', h); } catch (e) {} };   // ietvarā tas var būt aizliegts
   const go = d => { const i = sorted.findIndex(e => e.id === openId) + d; if (openId && sorted[i]) open(sorted[i].id); };
   function rollYear(e) {   // cipari ripo līdz jaunajam gadam
     const s = String(Math.abs(e.year)), el = $('.panel-year'), old = $$('.dg', el), n = s.length; if (old.length !== n) { el.innerHTML = s.split('').map(() => `<span class="dg"><i>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${d}</span>`).join('')}</i></span>`).join('') + '<small></small>'; void el.offsetWidth; }
@@ -156,7 +157,7 @@ const App = (() => {
 
   /* ---------- Sākums ---------- */
   async function start() {
-    const hash = location.hash.match(/^#e-(.+)/);
+    const link = location.hash.match(/^#e-(.+)/);
     $('.chapters').innerHTML = ERAS.map((_, i) => `<section class="chapter" id="era-${i}" data-view="era" data-era="${i}" aria-labelledby="era-${i}-t"><div class="chapter-in"></div></section>`).join('');
     render(); buildTime(); bind();
     // ielādes gads: rāda īsto gatavību, bet kustas vienmērīgi
@@ -169,7 +170,7 @@ const App = (() => {
         frame: c2 => { const a = Math.round(c2.th * 573) / 10; if (a !== lth) { lth = a; needle.setAttribute('transform', `rotate(${a})`); } } });
       await new Promise(r => { const w = () => shown >= 0.999 ? r() : setTimeout(w, 30); w(); });
     } catch (e) { if (e.message !== 'webgl') console.error(e); gl = false; document.body.classList.add('no-gl'); $('.hero-hint').removeAttribute('data-i18n'); $('.hero-hint').textContent = t('noWebgl'); }
-    run = false; B.remove('is-loading'); measure(); onScroll(); if (gl) World.intro(); if (hash) open(hash[1], false);
+    run = false; B.remove('is-loading'); measure(); onScroll(); if (gl) World.intro(); if (link) open(link[1], false);
   }
   start();
   return { open, close, openMap, closeMap, setLang, setEra, get gl() { return gl; } };
